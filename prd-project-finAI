@@ -1,0 +1,54 @@
+# FinAI: Project PRD & Design Brief
+
+## 1. Executive Summary
+**FinAI** is a premium, high-fidelity personal finance management application built for both mobile (iOS/Android) and desktop environments. The platform leverages AI-driven insights to help users track spending, manage budgets, analyze investments, and secure their financial health through a streamlined, professional interface.
+
+## 2. Product Objectives
+*   **Centralized Tracking:** Provide a unified view of all financial activities (Income, Expenses, Savings).
+*   **AI-Powered Insights:** Deliver personalized financial advice and automated transaction categorization via an AI Advisor.
+*   **Seamless Data Entry:** Simplify expense tracking through high-performance receipt scanning.
+*   **Professional Security:** Maintain user trust with bank-level security features, real-time alerts, and biometric-ready authentication.
+*   **Cross-Platform Consistency:** Ensure a unified user experience across mobile and desktop interfaces.
+
+## 3. User Flows & Navigation
+### 3.1. Authentication Journey
+*   **Splash Screen:** Branded entry point with centered logo and "Bank-Level Security" messaging.
+*   **Welcome Screen:** Primary gateway for new and returning users.
+*   **Create Account:** Professional form for new users (Email, Password, Terms).
+*   **Login Screen:** Streamlined login with secure input and forgot password recovery.
+
+### 3.2. Core Experience (Main Navigation)
+The app uses a 5-pillar navigation system, consistent across mobile and desktop:
+1.  **Home (Dashboard):** Overview of total balance, cash flow summary, recent transactions, and smart insights.
+2.  **Activity (Transactions):** Detailed historical log of all financial movements with filtering (Income/Expense/Date).
+3.  **Insights (Analytics):** Deep dive into spending categories, monthly budget performance, and savings opportunities.
+4.  **Assistant (AI Advisor):** Conversational interface for financial queries and automated transaction drafting.
+5.  **Profile (Menu):** User account management, personal details (Name, Email, Date Joined), and security settings.
+
+### 3.3. Specialized Features
+*   **Multi-Action FAB:** A central navigation button that reveals a menu for "Scan Receipt" and "AI Advisor Chat."
+*   **Receipt Scanner:** High-fidelity camera interface for capturing and OCR-processing financial receipts.
+*   **Transaction Management:** Dedicated screens for viewing transaction details and editing existing entries.
+
+## 4. Design System (Lumina Banking System)
+*   **Visual Direction:** Clean, minimal, and premium "Fintech" aesthetic.
+*   **Color Palette:** 
+    *   Primary: Corporate Blue (#0075FF)
+    *   Surface: Light Blue-Grey (#F5F8FC / #F9F9FF)
+    *   Success: Emerald Green
+    *   Alert/Danger: Crimson Red
+*   **Typography:** Inter (Sans-serif) for high legibility across all screen sizes.
+*   **Components:** 
+    *   **Fixed Headers/Footers:** Non-scrolling navigation and headers to maintain structural stability.
+    *   **Cards:** Elevated containers with soft shadows for content grouping.
+    *   **Interactive Elements:** High-contrast primary buttons and intuitive iconography.
+
+## 5. Functional Requirements
+*   **Sticky UI:** Headers and Navigation Bars must remain fixed while the main content area scrolls.
+*   **Responsiveness:** Mobile designs prioritize safe-area padding and thumb-friendly touch targets; Desktop designs utilize wide-screen real estate for side-by-side analytics.
+*   **Interconnectivity:** A fully functional prototype flow where buttons lead to their logical destinations.
+
+## 6. Security Features
+*   **Unusual Login Alerts:** Proactive notifications for login attempts from unrecognized devices/locations.
+*   **Security Settings:** Centralized hub for 2FA, password management, and session review.
+*   **Privacy Controls:** Options for biometric entry and data visibility management.

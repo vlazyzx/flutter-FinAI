@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>3. Login Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#3ce36a",
+                    "outline": "#727786",
+                    "inverse-primary": "#afc6ff",
+                    "tertiary-fixed": "#69ff87",
+                    "on-primary-fixed-variant": "#004397",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c1c6d7",
+                    "on-primary-fixed": "#001a43",
+                    "surface": "#f9f9ff",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#e7eeff",
+                    "on-tertiary-fixed-variant": "#00531e",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#b2c5ff",
+                    "on-primary-container": "#fefcff",
+                    "on-background": "#111c2d",
+                    "surface-variant": "#d8e3fb",
+                    "tertiary": "#006b29",
+                    "primary-fixed-dim": "#afc6ff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#f7fff2",
+                    "surface-tint": "#0059c6",
+                    "surface-container-low": "#f0f3ff",
+                    "on-secondary-container": "#fefcff",
+                    "surface-container-highest": "#d8e3fb",
+                    "secondary": "#0453cd",
+                    "primary-fixed": "#d9e2ff",
+                    "inverse-surface": "#263143",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#008735",
+                    "on-surface-variant": "#414755",
+                    "on-surface": "#111c2d",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#cfdaf2",
+                    "primary": "#0057c1",
+                    "secondary-fixed": "#dae2ff",
+                    "surface-container-high": "#dee8ff",
+                    "primary-container": "#006ef1",
+                    "on-tertiary-fixed": "#002108",
+                    "surface-bright": "#f9f9ff",
+                    "secondary-container": "#356ee7",
+                    "on-secondary-fixed": "#001848",
+                    "inverse-on-surface": "#ecf1ff",
+                    "background": "#f9f9ff",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#0040a2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "24px",
+                    "stack-sm": "8px",
+                    "container-margin": "20px",
+                    "gutter": "16px",
+                    "stack-md": "16px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["20px", {"lineHeight": "26px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display": ["34px", {"lineHeight": "41px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9ff;
+            color: #111c2d;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .input-focus-ring:focus-within {
+            border-color: #0057c1;
+            box-shadow: 0 0 0 1px #0057c1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex items-center justify-center min-h-screen p-0 m-0">
+<!-- Background Aesthetic Element -->
+<div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+<div class="absolute -top-[10%] -left-[10%] w-[60%] h-[60%] bg-primary-container/10 rounded-full blur-[120px]"></div>
+<div class="absolute -bottom-[10%] -right-[10%] w-[60%] h-[60%] bg-secondary-container/10 rounded-full blur-[120px]"></div>
+</div>
+<!-- Main Login Container -->
+<main class="relative z-10 w-full max-w-md px-container-margin animate-in fade-in slide-in-from-bottom-4 duration-700 flex flex-col justify-center min-h-screen">
+<!-- Header Section -->
+<div class="mb-section-gap text-center">
+<div class="inline-flex items-center justify-center w-14 h-14 bg-primary rounded-xl mb-6 shadow-xl shadow-primary/20">
+<span class="material-symbols-outlined text-on-primary text-[32px]">account_balance</span>
+</div>
+<h1 class="font-display text-display text-on-background mb-2">Welcome Back</h1>
+<p class="font-body-lg text-body-lg text-outline">Manage your financial future with FinAI.</p>
+</div>
+<!-- Login Form -->
+<div class="space-y-stack-md">
+<!-- Email Field -->
+<div class="group">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2 ml-1" for="email">Email Address</label>
+<div class="relative flex items-center h-[56px] px-4 rounded-xl border border-outline-variant bg-surface-container-lowest transition-all duration-200 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10">
+<span class="material-symbols-outlined text-outline group-focus-within:text-primary transition-colors mr-3">mail</span>
+<input class="w-full h-full bg-transparent border-none p-0 focus:ring-0 font-body-md text-on-surface placeholder:text-outline-variant" id="email" placeholder="name@example.com" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="group">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2 ml-1" for="password">Password</label>
+<div class="relative flex items-center h-[56px] px-4 rounded-xl border border-outline-variant bg-surface-container-lowest transition-all duration-200 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10">
+<span class="material-symbols-outlined text-outline group-focus-within:text-primary transition-colors mr-3">lock</span>
+<input class="w-full h-full bg-transparent border-none p-0 focus:ring-0 font-body-md text-on-surface placeholder:text-outline-variant" id="password" placeholder="••••••••" type="password"/>
+<button class="ml-2 text-outline-variant hover:text-outline transition-colors" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+<!-- Forgot Password Link -->
+<div class="flex justify-end pt-1">
+<a class="font-label-md text-label-md text-primary font-bold hover:underline transition-all" href="javascript:void(0)">Forgot Password?</a>
+</div>
+<!-- Login Buttons -->
+<div class="pt-4 space-y-3">
+<button class="w-full h-[52px] bg-primary text-on-primary font-headline-md text-headline-md rounded-xl shadow-lg shadow-primary/30 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" onclick="window.location.href='{{DATA:SCREEN:SCREEN_8}}'">
+                    Login
+                </button>
+</div>
+</div>
+<!-- Footer / Sign Up Link -->
+<div class="text-center mt-8">
+<p class="font-body-md text-body-md text-outline">
+                Don't have an account? 
+                <a class="text-primary font-bold ml-1 hover:underline decoration-2 underline-offset-4 transition-all" href="{{DATA:SCREEN:SCREEN_20}}">Sign Up</a>
+</p>
+</div>
+</main>
+<!-- Visual Accent: Subtle Card Background -->
+<div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] -z-10 pointer-events-none opacity-40">
+<div class="w-full h-full" data-alt="A sophisticated minimalist background pattern for a fintech application featuring clean geometric line work, subtle gradients of light blue and soft silver, and a high-end light-mode aesthetic that evokes precision and security." style="background-image: radial-gradient(circle at center, transparent 0%, transparent 100%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQ2sNr9Qb0uNSmGmao-aZsjiBuz6cemlijwNzZwJvN9SL0eQEMHN1ciyg872yzq2v4Fb4z3P0kr5QrZ_0kBpV_tRgGF0JjDtCrNjoLHpnZ5APm80DnkI-HjPRR84kdAokDBQknCh7E7wA2RUJp9ya0J-unthrlrXQ6S0uSGRTwuQPYht41M1joaU2xOCJExazmN7J6C-cVTbbxhmbM3lfKBVxpPDawh0IgNM0-VMEzBAoSJXkzqEIFINdiciMPXoYhBgltA-M1rw')"></div>
+</div>
+<script>
+        // Micro-interaction for the password visibility toggle
+        const toggleBtn = document.querySelector('button[type="button"]');
+        const passwordInput = document.getElementById('password');
+        const icon = toggleBtn.querySelector('.material-symbols-outlined');
+
+        toggleBtn.addEventListener('click', () => {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.textContent = 'visibility_off';
+            } else {
+                passwordInput.type = 'password';
+                icon.textContent = 'visibility';
+            }
+        });
+
+        // Simple button interaction feedback
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(btn => {
+            btn.addEventListener('touchstart', () => btn.classList.add('scale-95'), {passive: true});
+            btn.addEventListener('touchend', () => btn.classList.remove('scale-95'), {passive: true});
+        });
+    </script>
+</body></html>

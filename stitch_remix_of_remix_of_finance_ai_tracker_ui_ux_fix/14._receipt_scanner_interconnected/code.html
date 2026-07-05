@@ -1,0 +1,318 @@
+<html class="light" lang="en"><head></head><body class="bg-black text-white font-body-md overflow-hidden antialiased">```html
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>14. Receipt Scanner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        @keyframes scan {
+            0% { top: 15%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 85%; opacity: 0; }
+        }
+
+        .scan-line {
+            animation: scan 3s ease-in-out infinite;
+            background: linear-gradient(to bottom, transparent, #006ef1, transparent);
+            height: 4px;
+            box-shadow: 0 0 15px 2px rgba(0, 110, 241, 0.5);
+        }
+
+        .corner-tl { border-top: 4px solid #ffffff; border-left: 4px solid #ffffff; border-top-left-radius: 12px; }
+        .corner-tr { border-top: 4px solid #ffffff; border-right: 4px solid #ffffff; border-top-right-radius: 12px; }
+        .corner-bl { border-bottom: 4px solid #ffffff; border-left: 4px solid #ffffff; border-bottom-left-radius: 12px; }
+        .corner-br { border-bottom: 4px solid #ffffff; border-right: 4px solid #ffffff; border-bottom-right-radius: 12px; }
+
+        .shutter-ring {
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3);
+        }
+        
+        .camera-overlay {
+            background: radial-gradient(circle, transparent 40%, rgba(0, 0, 0, 0.4) 100%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#3ce36a",
+                        "outline": "#727786",
+                        "inverse-primary": "#afc6ff",
+                        "tertiary-fixed": "#69ff87",
+                        "on-primary-fixed-variant": "#004397",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c1c6d7",
+                        "on-primary-fixed": "#001a43",
+                        "surface": "#f9f9ff",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#e7eeff",
+                        "on-tertiary-fixed-variant": "#00531e",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#b2c5ff",
+                        "on-primary-container": "#fefcff",
+                        "on-background": "#111c2d",
+                        "surface-variant": "#d8e3fb",
+                        "tertiary": "#006b29",
+                        "primary-fixed-dim": "#afc6ff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#f7fff2",
+                        "surface-tint": "#0059c6",
+                        "surface-container-low": "#f0f3ff",
+                        "on-secondary-container": "#fefcff",
+                        "surface-container-highest": "#d8e3fb",
+                        "secondary": "#0453cd",
+                        "primary-fixed": "#d9e2ff",
+                        "inverse-surface": "#263143",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#008735",
+                        "on-surface-variant": "#414755",
+                        "on-surface": "#111c2d",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#cfdaf2",
+                        "primary": "#0057c1",
+                        "secondary-fixed": "#dae2ff",
+                        "surface-container-high": "#dee8ff",
+                        "primary-container": "#006ef1",
+                        "on-tertiary-fixed": "#002108",
+                        "surface-bright": "#f9f9ff",
+                        "secondary-container": "#356ee7",
+                        "on-secondary-fixed": "#001848",
+                        "inverse-on-surface": "#ecf1ff",
+                        "background": "#f9f9ff",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#0040a2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "24px",
+                        "stack-sm": "8px",
+                        "container-margin": "20px",
+                        "gutter": "16px",
+                        "stack-md": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["20px", {"lineHeight": "26px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display": ["34px", {"lineHeight": "41px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<!-- Camera Viewport Base -->
+<div class="fixed inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center" data-alt="A first-person perspective of a smartphone camera viewfinder focused on a long paper grocery receipt lying on a dark, textured mahogany wooden table. The lighting is focused and clear, mimicking professional studio lighting to highlight the text on the receipt. The overall aesthetic is premium and modern, following a high-end fintech app design with crisp details and a clean composition. Soft depth of field blurs the distant wooden surface, keeping the receipt in sharp focus." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCWSGWCCNscoWQY2szQBnzk5EpSS8IsDb2Tz_NUGVzMpO5wSuf06i_F3kNeqWE7txRQvHF-ypu8RzG1lFhs3rfElTRPvvTFcYMk4MzKkxYkQS7aFAySVmdt_xBhopC5OdEH05xtKF_Eecntz4YnnWVjLtgNU7ERLZQ0WAkdIRjMPyRfh2JLATNDaioPODUOx_UTpbDuuBJkvV3qD8kTNTusQfJvaC094cbBFpAV4EfFSpS9JsTTktW3cOUjVOWWC82LkJBLT_ZZ3Q')"></div>
+<div class="absolute inset-0 camera-overlay"></div>
+</div>
+<!-- Header / Top Bar -->
+<header class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-container-margin h-16 pt-safe-area">
+<a class="w-10 h-10 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-md active:scale-90 transition-transform" href="javascript:window.location.href='{{DATA:SCREEN:SCREEN_8}}'">
+<span class="material-symbols-outlined text-white">close</span>
+</a>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tight text-white drop-shadow-md">
+            14. Receipt Scanner
+        </h1>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-md active:scale-90 transition-transform" id="flash-toggle">
+<span class="material-symbols-outlined text-white" id="flash-icon">flash_off</span>
+</button>
+</header>
+<!-- Scanner Viewfinder Frame -->
+<main class="fixed inset-0 flex items-center justify-center pointer-events-none px-10">
+<div class="relative w-full max-w-sm aspect-[3/4] flex flex-col items-center justify-center">
+<!-- Viewfinder Corners -->
+<div class="absolute top-0 left-0 w-12 h-12 corner-tl"></div>
+<div class="absolute top-0 right-0 w-12 h-12 corner-tr"></div>
+<div class="absolute bottom-0 left-0 w-12 h-12 corner-bl"></div>
+<div class="absolute bottom-0 right-0 w-12 h-12 corner-br"></div>
+<!-- Blue Scan Line Animation -->
+<div class="absolute left-1 right-1 scan-line z-10"></div>
+<!-- Instructional Text -->
+<div class="absolute -bottom-16 w-full text-center">
+<p class="font-label-md text-label-md text-white/90 bg-black/40 backdrop-blur-sm py-2 px-4 rounded-full inline-block">
+                    Align receipt within frame
+                </p>
+</div>
+</div>
+</main>
+<!-- Bottom Controls -->
+<footer class="fixed bottom-0 left-0 right-0 z-50 px-container-margin pb-10 flex flex-col items-center gap-6">
+<!-- Interaction Note: The design below uses standard mobile patterns, central shutter button, left gallery, right auto-toggle -->
+<div class="w-full flex items-center justify-between">
+<!-- Gallery Preview -->
+<button class="relative w-14 h-14 rounded-xl border-2 border-white/30 overflow-hidden active:scale-90 transition-transform pointer-events-auto" onclick="javascript:window.location.href='{{DATA:SCREEN:SCREEN_141}}'">
+<div class="w-full h-full bg-cover bg-center" data-alt="A small square thumbnail of a previously scanned receipt showing digital lines and high-contrast numbers on a white paper background. The style matches the premium fintech aesthetic with a clean, slightly cool-toned color temperature. The image is crisp and clear, representing a gallery preview in a high-end mobile application UI." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAt4BoE9efd1Pn1JVDJzmRGa-5QxV13vObFbP77wbmgT1jDdtTYB8urPocj5mBmcfqf1BHA76sYPPwwkZSQcTijQrxi8YCdYEpfxIGigPEjIuOMoc9sNs8txqJfQVN1GfMy4OkX-KDwJLz25qlP-8StGT3SsVBQ-IfFo5LXVDPAWCFj56N9O_yPSJH9eznklm39_azHXvYqoh01K2ndC9rc7ZIeHGsMJse_2YVNtO67df2VXF14pgQuy67uMk0zqQBvbjKpUwy2tw')"></div>
+</button>
+<!-- Shutter Button -->
+<div class="relative flex items-center justify-center">
+<button class="w-20 h-20 rounded-full bg-white flex items-center justify-center shutter-ring active:scale-95 transition-transform duration-100 pointer-events-auto" onclick="takePhoto()">
+<div class="w-[72px] h-[72px] rounded-full border-2 border-black/10"></div>
+</button>
+</div>
+<!-- Mode Toggle / Extra Control -->
+<button class="w-14 h-14 flex flex-col items-center justify-center rounded-full bg-white/10 backdrop-blur-md active:scale-90 transition-transform pointer-events-auto">
+<span class="material-symbols-outlined text-white">auto_awesome</span>
+<span class="text-[8px] font-bold uppercase tracking-widest mt-1">Auto</span>
+</button>
+</div>
+<!-- Navigation Bar (common to all screens) -->
+<nav class="w-full bg-black/40 backdrop-blur-xl rounded-2xl border border-white/10 px-4 py-3 flex justify-around items-center pointer-events-auto">
+<a class="flex flex-col items-center justify-center text-white/60 hover:text-white transition-colors active:scale-90" href="javascript:window.location.href='{{DATA:SCREEN:SCREEN_8}}'">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-white/60 hover:text-white transition-colors active:scale-90" href="javascript:window.location.href='{{DATA:SCREEN:SCREEN_141}}'">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-[10px] font-medium mt-0.5">Activity</span>
+</a>
+<!-- Central Multi-action FAB placeholder style -->
+<div class="relative -mt-10">
+<button class="w-14 h-14 rounded-full bg-primary flex items-center justify-center text-white shadow-lg active:scale-90 transition-transform" id="nav-fab-toggle">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<!-- Mini menu for FAB -->
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 flex flex-col gap-2 opacity-0 pointer-events-none transition-all duration-300" id="nav-fab-menu">
+<button class="w-12 h-12 rounded-full bg-white text-primary flex items-center justify-center shadow-xl" onclick="javascript:window.location.href='{{DATA:SCREEN:SCREEN_133}}'">
+<span class="material-symbols-outlined">smart_toy</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-white text-primary flex items-center justify-center shadow-xl" onclick="javascript:window.location.href='{{DATA:SCREEN:SCREEN_7}}'">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+</button>
+</div>
+</div>
+<a class="flex flex-col items-center justify-center text-white/60 hover:text-white transition-colors active:scale-90" href="javascript:window.location.href='{{DATA:SCREEN:SCREEN_6}}'">
+<span class="material-symbols-outlined">insert_chart</span>
+<span class="text-[10px] font-medium mt-0.5">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-white/60 hover:text-white transition-colors active:scale-90" href="javascript:window.location.href='{{DATA:SCREEN:SCREEN_148}}'">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium mt-0.5">Profile</span>
+</a>
+</nav>
+</footer>
+<!-- Feedback Overlay (Flash effect) -->
+<div class="fixed inset-0 bg-white opacity-0 pointer-events-none z-[100] transition-opacity duration-100" id="flash-overlay"></div>
+<!-- Success Feedback -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] bg-tertiary-container text-on-tertiary-container px-6 py-3 rounded-full flex items-center gap-3 shadow-xl transform -translate-y-20 transition-transform duration-500 opacity-0" id="success-toast">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md">Receipt captured successfully</span>
+</div>
+<script>
+        // Micro-interactions
+        const flashBtn = document.getElementById('flash-toggle');
+        const flashIcon = document.getElementById('flash-icon');
+        let flashOn = false;
+
+        flashBtn.addEventListener('click', () => {
+            flashOn = !flashOn;
+            flashIcon.innerText = flashOn ? 'flash_on' : 'flash_off';
+            flashBtn.classList.toggle('bg-primary-container', flashOn);
+            flashBtn.classList.toggle('text-white', !flashOn);
+        });
+
+        function takePhoto() {
+            const flashOverlay = document.getElementById('flash-overlay');
+            const toast = document.getElementById('success-toast');
+            
+            // Flash Animation
+            flashOverlay.classList.remove('opacity-0');
+            flashOverlay.classList.add('opacity-100');
+            
+            setTimeout(() => {
+                flashOverlay.classList.remove('opacity-100');
+                flashOverlay.classList.add('opacity-0');
+            }, 50);
+
+            // Success Feedback
+            setTimeout(() => {
+                toast.classList.remove('opacity-0', '-translate-y-20');
+                toast.classList.add('opacity-100', 'translate-y-0');
+                
+                // Vibrating effect (haptic simulation)
+                if (window.navigator.vibrate) {
+                    window.navigator.vibrate(200);
+                }
+
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', '-translate-y-20');
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                }, 2500);
+            }, 200);
+        }
+
+        // FAB Menu Toggle
+        const navFabToggle = document.getElementById('nav-fab-toggle');
+        const navFabMenu = document.getElementById('nav-fab-menu');
+        let fabOpen = false;
+
+        navFabToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            fabOpen = !fabOpen;
+            if (fabOpen) {
+                navFabMenu.classList.remove('opacity-0', 'pointer-events-none');
+                navFabMenu.classList.add('opacity-100', 'pointer-events-auto');
+                navFabToggle.querySelector('.material-symbols-outlined').style.transform = 'rotate(45deg)';
+            } else {
+                navFabMenu.classList.add('opacity-0', 'pointer-events-none');
+                navFabMenu.classList.remove('opacity-100', 'pointer-events-auto');
+                navFabToggle.querySelector('.material-symbols-outlined').style.transform = 'rotate(0deg)';
+            }
+        });
+
+        document.addEventListener('click', () => {
+            if (fabOpen) {
+                fabOpen = false;
+                navFabMenu.classList.add('opacity-0', 'pointer-events-none');
+                navFabToggle.querySelector('.material-symbols-outlined').style.transform = 'rotate(0deg)';
+            }
+        });
+
+        // Simulate focusing by clicking viewfinder area
+        document.querySelector('main').addEventListener('click', (e) => {
+            const focusCircle = document.createElement('div');
+            focusCircle.className = 'absolute w-16 h-16 border-2 border-primary rounded-full animate-ping pointer-events-none';
+            focusCircle.style.left = `${e.clientX - 32}px`;
+            focusCircle.style.top = `${e.clientY - 32}px`;
+            document.body.appendChild(focusCircle);
+            
+            setTimeout(() => focusCircle.remove(), 1000);
+        });
+    </script>
+
+
+```</body></html>

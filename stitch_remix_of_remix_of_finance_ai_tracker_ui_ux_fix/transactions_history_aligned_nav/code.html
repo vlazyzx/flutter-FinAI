@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>6. Transactions History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#3ce36a",
+                    "outline": "#727786",
+                    "inverse-primary": "#afc6ff",
+                    "tertiary-fixed": "#69ff87",
+                    "on-primary-fixed-variant": "#004397",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c1c6d7",
+                    "on-primary-fixed": "#001a43",
+                    "surface": "#f9f9ff",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#e7eeff",
+                    "on-tertiary-fixed-variant": "#00531e",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#b2c5ff",
+                    "on-primary-container": "#fefcff",
+                    "on-background": "#111c2d",
+                    "surface-variant": "#d8e3fb",
+                    "tertiary": "#006b29",
+                    "primary-fixed-dim": "#afc6ff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#f7fff2",
+                    "surface-tint": "#0059c6",
+                    "surface-container-low": "#f0f3ff",
+                    "on-secondary-container": "#fefcff",
+                    "surface-container-highest": "#d8e3fb",
+                    "secondary": "#0453cd",
+                    "primary-fixed": "#d9e2ff",
+                    "inverse-surface": "#263143",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#008735",
+                    "on-surface-variant": "#414755",
+                    "on-surface": "#111c2d",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#cfdaf2",
+                    "primary": "#0057c1",
+                    "secondary-fixed": "#dae2ff",
+                    "surface-container-high": "#dee8ff",
+                    "primary-container": "#006ef1",
+                    "on-tertiary-fixed": "#002108",
+                    "surface-bright": "#f9f9ff",
+                    "secondary-container": "#356ee7",
+                    "on-secondary-fixed": "#001848",
+                    "inverse-on-surface": "#ecf1ff",
+                    "background": "#f9f9ff",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#0040a2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "24px",
+                    "stack-sm": "8px",
+                    "container-margin": "20px",
+                    "gutter": "16px",
+                    "stack-md": "16px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["20px", {"lineHeight": "26px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display": ["34px", {"lineHeight": "41px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-chip {
+            background-color: #0057c1;
+            color: #ffffff;
+        }
+        .scroll-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .glass-effect {
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+<!-- Top App Bar -->
+<header class="w-full top-0 bg-surface z-50 flex justify-between items-center px-container-margin h-16 shadow-sm fixed"><div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden border-2 border-primary/10"><a class="block w-full h-full" href="{{DATA:SCREEN:SCREEN_148}}"><img class="w-full h-full object-cover" data-alt="A premium close-up headshot of a professional woman in a sleek modern office environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-4H267bnd9tvO__QEavdtezaeWCMYIU1ykTAql51zPyA5WBJ8g7uG5AArxhLywUrRVyAwkH-V4pLO8hDYjFwYVZXzctKC9i5w4pm0GOIsPRKTcbTsy59YooQvX5ozgVUXfEe3ItlWY5SdqBGA9Q5cmsJf_xi5NQkRx3Zywblbuf6y-IfCrYF2cqPczsF8ZJZpRGBD7D0Vsaw23DhY2-bg1N8tlzz76nl1j4i0_CmVFuyscc-H6AS6KaMu-_T3iqOvhbypCH8IBg"/></a></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">Good morning,</span>
+<span class="font-headline-md text-headline-md text-on-surface">Ikhsan</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+</div></header>
+<main class="px-container-margin pt-20">
+<!-- Title & Search Section -->
+<section class="mb-section-gap">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-4">Transaksi</h2>
+<!-- Search Bar -->
+<div class="relative flex items-center group">
+<span class="material-symbols-outlined absolute left-4 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full h-14 pl-12 pr-4 bg-white border border-outline-variant/30 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none font-body-md text-on-surface shadow-sm" placeholder="Cari transaksi..." type="text"/>
+</div>
+</section>
+<!-- Filter Chips -->
+<section class="mb-section-gap overflow-x-auto flex gap-2 pb-2 scroll-hide">
+<button class="active-chip px-5 py-2 rounded-full font-label-md transition-all whitespace-nowrap shadow-sm">Semua</button>
+<button class="bg-white text-outline border border-outline-variant/30 px-5 py-2 rounded-full font-label-md hover:border-primary/50 transition-all whitespace-nowrap shadow-sm">Pemasukan</button>
+<button class="bg-white text-outline border border-outline-variant/30 px-5 py-2 rounded-full font-label-md hover:border-primary/50 transition-all whitespace-nowrap shadow-sm">Pengeluaran</button>
+<button class="bg-white text-outline border border-outline-variant/30 px-5 py-2 rounded-full font-label-md hover:border-primary/50 transition-all whitespace-nowrap shadow-sm">Investasi</button>
+</section>
+<!-- Transactions List -->
+<div class="space-y-section-gap">
+<!-- Group: Today -->
+<section>
+<h3 class="font-label-md text-outline uppercase tracking-wider mb-4 px-1">Hari Ini</h3>
+<div class="bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.04)] border border-outline-variant/10 overflow-hidden">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-4 border-b border-outline-variant/5 active:bg-surface-container-low transition-colors duration-150 cursor-pointer" onclick="window.location.href='{{DATA:SCREEN:SCREEN_126}}'">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">shopping_bag</span>
+</div>
+<div>
+<p class="font-headline-md text-on-surface">Starbucks Coffee</p>
+<p class="font-label-sm text-outline">10:24 • Makan &amp; Minum</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-on-surface">- Rp 55.000</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-4 border-b border-outline-variant/5 active:bg-surface-container-low transition-colors duration-150 cursor-pointer" onclick="window.location.href='{{DATA:SCREEN:SCREEN_126}}'">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">payments</span>
+</div>
+<div>
+<p class="font-headline-md text-on-surface">Gaji Bulanan</p>
+<p class="font-label-sm text-outline">08:00 • Pekerjaan</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-tertiary">Rp 12.500.000</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-4 active:bg-surface-container-low transition-colors duration-150 cursor-pointer" onclick="window.location.href='{{DATA:SCREEN:SCREEN_126}}'">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">commute</span>
+</div>
+<div>
+<p class="font-headline-md text-on-surface">Gojek - Transport</p>
+<p class="font-label-sm text-outline">07:15 • Transportasi</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-on-surface">- Rp 22.000</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Group: Yesterday -->
+<section>
+<h3 class="font-label-md text-outline uppercase tracking-wider mb-4 px-1">Kemarin</h3>
+<div class="bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.04)] border border-outline-variant/10 overflow-hidden">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-4 border-b border-outline-variant/5 active:bg-surface-container-low transition-colors duration-150 cursor-pointer" onclick="window.location.href='{{DATA:SCREEN:SCREEN_126}}'">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-error/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-error">receipt_long</span>
+</div>
+<div>
+<p class="font-headline-md text-on-surface">PLN - Listrik</p>
+<p class="font-label-sm text-outline">18:30 • Utilitas</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-on-surface">- Rp 450.000</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-4 border-b border-outline-variant/5 active:bg-surface-container-low transition-colors duration-150 cursor-pointer" onclick="window.location.href='{{DATA:SCREEN:SCREEN_126}}'">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">local_mall</span>
+</div>
+<div>
+<p class="font-headline-md text-on-surface">Tokopedia Purchase</p>
+<p class="font-label-sm text-outline">14:12 • Belanja</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-on-surface">- Rp 1.230.000</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-4 active:bg-surface-container-low transition-colors duration-150 cursor-pointer" onclick="window.location.href='{{DATA:SCREEN:SCREEN_126}}'">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">monitoring</span>
+</div>
+<div>
+<p class="font-headline-md text-on-surface">Dividen BBCA</p>
+<p class="font-label-sm text-outline">10:05 • Investasi</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-tertiary">Rp 850.000</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pt-3 pb-6 backdrop-blur-xl shadow-[0_-4px_12px_rgba(0,0,0,0.05)] rounded-t-xl border-t border-outline-variant/30 bg-surface"><a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors active:scale-90 duration-150" href="{{DATA:SCREEN:SCREEN_8}}"><span class="material-symbols-outlined">home</span><span class="font-label-sm text-label-sm">Home</span></a><a class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full hover:opacity-80 transition-opacity active:scale-90 duration-150" href="{{DATA:SCREEN:SCREEN_141}}"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span><span class="font-label-sm text-label-sm">Activity</span></a><div class="relative flex flex-col items-center justify-center -mt-8"><div class="absolute bottom-[calc(100%+8px)] flex flex-col gap-3 items-center opacity-0 pointer-events-none translate-y-4 transition-all duration-300 ease-out z-50" id="fab-menu"><button class="flex items-center gap-3 bg-surface text-on-surface px-4 py-2 rounded-full shadow-lg border border-outline-variant/20 hover:bg-surface-container-low transition-colors w-max active:scale-95" onclick="window.location.href='{{DATA:SCREEN:SCREEN_133}}'"><div class="w-8 h-8 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">psychology</span></div><span class="font-label-md text-label-md">AI Advisor</span></button><button class="flex items-center gap-3 bg-surface text-on-surface px-4 py-2 rounded-full shadow-lg border border-outline-variant/20 hover:bg-surface-container-low transition-colors w-max active:scale-95" onclick="window.location.href='{{DATA:SCREEN:SCREEN_7}}'"><div class="w-8 h-8 rounded-full bg-surface-container-high text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">receipt_long</span></div><span class="font-label-md text-label-md">Receipt Scanner</span></button></div><button class="w-14 h-14 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-lg shadow-primary/30 border-4 border-surface active:scale-90 transition-transform duration-150" id="fab-button"><span class="material-symbols-outlined text-3xl transition-transform duration-300" id="fab-icon">qr_code_scanner</span></button><span class="font-label-sm text-label-sm text-primary mt-1">Scan</span></div><a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors active:scale-90 duration-150" href="{{DATA:SCREEN:SCREEN_6}}"><span class="material-symbols-outlined">insert_chart</span><span class="font-label-sm text-label-sm">Insights</span></a><a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors active:scale-90 duration-150" href="{{DATA:SCREEN:SCREEN_148}}"><span class="material-symbols-outlined">person</span><span class="font-label-sm text-label-sm">Profile</span></a></nav>
+<script>
+        // Micro-interactions for chips
+        const chips = document.querySelectorAll('button.px-5.py-2');
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => {
+                    c.classList.remove('active-chip', 'bg-primary', 'text-white');
+                    c.classList.add('bg-white', 'text-outline');
+                });
+                chip.classList.add('active-chip');
+                chip.classList.remove('bg-white', 'text-outline');
+            });
+        });
+
+        // Search bar ripple effect simulation
+        const searchInput = document.querySelector('input');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.01]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.01]');
+        });
+    </script>
+</body></html>
