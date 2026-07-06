@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+
+# Editor
+.idea/
+.vscode/
+*.iml
+
+# Flutter
+**/.dart_tool/
+**/.flutter-plugins-dependencies
+**/.pub/
+**/.pub-cache/
+**/build/
+**/coverage/
+**/ios/Flutter/.last_build_id
+**/ios/Flutter/ephemeral/
+
+# Node / Next.js
+**/node_modules/
+**/.next/
+**/.turbo/
+
+# Env files
+**/.env.local
+**/.env*.local
+
+# TypeScript incremental
+**/*.tsbuildinfo
