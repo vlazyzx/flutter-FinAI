@@ -6,6 +6,8 @@ class ApiEndpoints {
   static const String logout = '/api/auth/logout';
   static const String me = '/api/auth/me';
   static const String refresh = '/api/auth/refresh';
+  static const String analyticsSummary = '/api/analytics/summary';
+  static const String transactions = '/api/transactions';
 
   static Uri uri(String path) => Uri.parse('$baseUrl$path');
 }

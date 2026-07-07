@@ -11,7 +11,7 @@ import 'package:mobile/features/auth/presentation/widgets/auth_password_field.da
 import 'package:mobile/features/auth/presentation/widgets/auth_primary_button.dart';
 import 'package:mobile/features/auth/presentation/widgets/auth_text_field.dart';
 import 'package:mobile/features/auth/presentation/widgets/register_hero_banner.dart';
-import 'package:mobile/features/dashboard/presentation/pages/dashboard_page.dart';
+import 'package:mobile/features/dashboard/presentation/pages/dashboard_shell_page.dart';
 
 class RegisterPage extends ConsumerStatefulWidget {
   const RegisterPage({super.key});
@@ -242,7 +242,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage>
 
     if (success) {
       Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute<void>(builder: (_) => const DashboardPage()),
+        MaterialPageRoute<void>(builder: (_) => const DashboardShellPage()),
         (route) => false,
       );
       return;

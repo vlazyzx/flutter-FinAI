@@ -9,7 +9,7 @@ import 'package:mobile/features/auth/presentation/widgets/auth_footer_link.dart'
 import 'package:mobile/features/auth/presentation/widgets/auth_password_field.dart';
 import 'package:mobile/features/auth/presentation/widgets/auth_primary_button.dart';
 import 'package:mobile/features/auth/presentation/widgets/auth_text_field.dart';
-import 'package:mobile/features/dashboard/presentation/pages/dashboard_page.dart';
+import 'package:mobile/features/dashboard/presentation/pages/dashboard_shell_page.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -217,7 +217,7 @@ class _LoginPageState extends ConsumerState<LoginPage>
 
     if (success) {
       Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute<void>(builder: (_) => const DashboardPage()),
+        MaterialPageRoute<void>(builder: (_) => const DashboardShellPage()),
         (route) => false,
       );
       return;
