@@ -27,4 +27,8 @@ class DashboardController extends StateNotifier<DashboardState> {
       state = DashboardState.error(error.toString());
     }
   }
+
+  Future<void> refreshDashboard() {
+    return loadDashboard();
+  }
 }

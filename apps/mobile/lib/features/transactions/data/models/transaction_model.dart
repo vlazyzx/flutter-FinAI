@@ -7,6 +7,8 @@ class TransactionModel {
     required this.currency,
     required this.type,
     required this.icon,
+    this.note,
+    this.transactionDate,
   });
 
   final String id;
@@ -16,6 +18,8 @@ class TransactionModel {
   final String currency;
   final String type;
   final String icon;
+  final String? note;
+  final DateTime? transactionDate;
 
   bool get isIncome => type == 'income';
 
@@ -28,6 +32,10 @@ class TransactionModel {
       currency: json['currency'] as String,
       type: json['type'] as String,
       icon: json['icon'] as String,
+      note: json['note'] as String?,
+      transactionDate: json['transactionDate'] != null
+          ? DateTime.parse(json['transactionDate'] as String)
+          : null,
     );
   }
 }

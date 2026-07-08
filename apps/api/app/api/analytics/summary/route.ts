@@ -2,6 +2,7 @@ import { connectToDatabase } from '@/lib/mongodb/connection'
 import { getAuthUser } from '@/lib/auth/get-auth-user'
 import { errorResponse, successResponse } from '@/lib/utils/api-response'
 import { TransactionModel } from '@/models/transaction'
+import { generateSmartInsight } from '@/lib/ai/generate-smart-insight'
 
 export async function GET(request: Request) {
   try {
@@ -32,20 +33,10 @@ export async function GET(request: Request) {
     const now = new Date()
     const currentMonthStart = new Date(now.getFullYear(), now.getMonth(), 1)
     const previousMonthStart = new Date(now.getFullYear(), now.getMonth() - 1, 1)
-    const previousMonthEnd = new Date(
-      now.getFullYear(),
-      now.getMonth(),
-      0,
-      23,
-      59,
-      59,
-      999,
-    )
+    const previousMonthEnd = new Date(now.getFullYear(), now.getMonth(), 0, 23, 59, 59, 999)
 
     const currentMonthNet = confirmedTransactions
-      .filter(
-        (transaction) => new Date(transaction.transactionDate) >= currentMonthStart,
-      )
+      .filter((transaction) => new Date(transaction.transactionDate) >= currentMonthStart)
       .reduce((total, transaction) => {
         return transaction.type === 'income'
           ? total + transaction.amount
@@ -55,10 +46,7 @@ export async function GET(request: Request) {
     const previousMonthNet = confirmedTransactions
       .filter((transaction) => {
         const transactionDate = new Date(transaction.transactionDate)
-        return (
-          transactionDate >= previousMonthStart &&
-          transactionDate <= previousMonthEnd
-        )
+        return transactionDate >= previousMonthStart && transactionDate <= previousMonthEnd
       })
       .reduce((total, transaction) => {
         return transaction.type === 'income'
@@ -68,9 +56,7 @@ export async function GET(request: Request) {
 
     const monthlyProfitPercent =
       previousMonthNet === 0
-        ? currentMonthNet === 0
-          ? 0
-          : 100
+        ? currentMonthNet === 0 ? 0 : 100
         : ((currentMonthNet - previousMonthNet) / previousMonthNet) * 100
 
     const activeAssetsCount = new Set(
@@ -79,42 +65,40 @@ export async function GET(request: Request) {
         .filter((value): value is string => Boolean(value)),
     ).size
 
-    const expenseThisMonth = confirmedTransactions
-      .filter((transaction) => {
-        return (
-          transaction.type === 'expense' &&
-          new Date(transaction.transactionDate) >= currentMonthStart
-        )
-      })
-      .reduce((sum, item) => sum + item.amount, 0)
+    const expenseThisMonthTransactions = confirmedTransactions.filter((transaction) => {
+      return transaction.type === 'expense' && new Date(transaction.transactionDate) >= currentMonthStart
+    })
 
-    const expenseLastMonth = confirmedTransactions
-      .filter((transaction) => {
-        const transactionDate = new Date(transaction.transactionDate)
-        return (
-          transaction.type === 'expense' &&
-          transactionDate >= previousMonthStart &&
-          transactionDate <= previousMonthEnd
-        )
-      })
-      .reduce((sum, item) => sum + item.amount, 0)
+    const expenseLastMonthTransactions = confirmedTransactions.filter((transaction) => {
+      const transactionDate = new Date(transaction.transactionDate)
+      return transaction.type === 'expense' &&
+        transactionDate >= previousMonthStart &&
+        transactionDate <= previousMonthEnd
+    })
 
-    const spendingDiff =
-      expenseLastMonth === 0
-        ? 0
-        : ((expenseThisMonth - expenseLastMonth) / expenseLastMonth) * 100
+    const expenseThisMonth = expenseThisMonthTransactions.reduce((sum, item) => sum + item.amount, 0)
+    const expenseLastMonth = expenseLastMonthTransactions.reduce((sum, item) => sum + item.amount, 0)
 
-    const insightTitle =
-      expenseThisMonth <= expenseLastMonth
-        ? 'Spending is under control'
-        : 'Spending increased this month'
+    const groupedExpenses = new Map<string, number>()
+    for (const transaction of expenseThisMonthTransactions) {
+      const key = transaction.merchant || transaction.note || 'General Spending'
+      groupedExpenses.set(key, (groupedExpenses.get(key) || 0) + transaction.amount)
+    }
 
-    const insightDescription =
-      expenseLastMonth === 0
-        ? 'Your spending history is still building. Keep tracking transactions for sharper insights.'
-        : expenseThisMonth <= expenseLastMonth
-          ? `Your expenses are ${Math.abs(spendingDiff).toFixed(1)}% lower than last month.`
-          : `Your expenses are ${spendingDiff.toFixed(1)}% higher than last month. Review recent spending trends.`
+    const sortedCategories = [...groupedExpenses.entries()].sort((a, b) => b[1] - a[1])
+    const topCategory = sortedCategories[0]?.[0] ?? 'General Spending'
+    const topCategoryAmount = sortedCategories[0]?.[1] ?? 0
+    const topCategoryPercent = expenseThisMonth === 0 ? 0 : (topCategoryAmount / expenseThisMonth) * 100
+
+    const generatedInsight = await generateSmartInsight({
+      totalBalance,
+      monthlyProfitPercent: Number(monthlyProfitPercent.toFixed(1)),
+      activeAssetsLabel: `${activeAssetsCount} Positions`,
+      expenseThisMonth,
+      expenseLastMonth,
+      topCategory,
+      topCategoryPercent: Number(topCategoryPercent.toFixed(1)),
+    })
 
     return successResponse(
       {
@@ -123,8 +107,8 @@ export async function GET(request: Request) {
         monthlyProfitPercent: Number(monthlyProfitPercent.toFixed(1)),
         activeAssetsCount,
         activeAssetsLabel: `${activeAssetsCount} Positions`,
-        insightTitle,
-        insightDescription,
+        insightTitle: generatedInsight.title,
+        insightDescription: generatedInsight.description,
       },
       {
         message: 'Analytics summary fetched successfully',

@@ -8,6 +8,7 @@ class ApiEndpoints {
   static const String refresh = '/api/auth/refresh';
   static const String analyticsSummary = '/api/analytics/summary';
   static const String transactions = '/api/transactions';
+  static const String aiChat = '/api/ai/chat';
 
   static Uri uri(String path) => Uri.parse('$baseUrl$path');
 }
